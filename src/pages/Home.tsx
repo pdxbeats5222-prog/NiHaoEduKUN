@@ -12,6 +12,7 @@ import { BookVideoCallModal } from '../components/BookVideoCallModal';
 import { ChineseAestheticHeroBanner } from '../components/Chinese3DLantern';
 import { ChineseEducationCrest } from '../components/ChineseEducationCrest';
 import RequiredDocuments from '../components/RequiredDocuments';
+import LatestLanguagePrograms from '../components/LatestLanguagePrograms';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -570,7 +571,8 @@ export default function Home() {
       </section>
 
       {/* NEW SECTION: Study Programs */}
-      <section className="py-32 bg-[#f8fafc] relative overflow-hidden border-t border-slate-200/60">
+      <section id="programs" className="py-32 bg-[#f8fafc] relative overflow-hidden border-t border-slate-200/60">
+        <div className="absolute inset-0 architectural-grid-bg pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-[#1d1d1f] tracking-tight mb-4">{t('Study Programs.')}</h2>
@@ -618,12 +620,24 @@ export default function Home() {
                 <span className="text-xs font-black uppercase tracking-widest text-[#86868b] mb-2 block">{program.subtitle}</span>
                 <h3 className="text-2xl font-bold text-[#1d1d1f] mb-4">{program.title}</h3>
                 <p className="text-[#5a5a5c] leading-relaxed mb-6">{program.desc}</p>
-                <Link to="/contact" className="inline-flex items-center gap-2 text-[#1d1d1f] font-bold group-hover:text-red-600 transition-colors">
-                  {t('Apply Now')} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
+                {idx === 0 ? (
+                  <a
+                    href="#latest-programs"
+                    className="inline-flex items-center gap-2 text-red-600 font-bold hover:text-red-700 transition-colors"
+                  >
+                    Explore 7 Open Intakes <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </a>
+                ) : (
+                  <Link to="/contact" className="inline-flex items-center gap-2 text-[#1d1d1f] font-bold group-hover:text-red-600 transition-colors">
+                    {t('Apply Now')} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                )}
               </motion.div>
             ))}
           </div>
+
+          {/* 7 Latest Non-Degree Chinese Language Programs */}
+          <LatestLanguagePrograms />
         </div>
       </section>
 

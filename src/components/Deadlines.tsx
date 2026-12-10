@@ -15,6 +15,14 @@ interface Deadline {
 
 const deadlines: Deadline[] = [
   {
+    id: 6,
+    title: "7 Non-Degree Chinese Language Programs (March 2027 & Rolling Intakes)",
+    type: "Latest Programs",
+    date: "2027-01-10",
+    description: "7 verified language intakes in Hangzhou, Guangzhou, Bengbu & Lanzhou — including 4 scholarship options up to 100% tuition waiver. Apply directly via WhatsApp.",
+    isDetailed: true,
+  },
+  {
     id: 5,
     title: "4-Week Chinese Language Intensive Summer Camp",
     type: "Summer Camp",
@@ -121,6 +129,15 @@ END:VCALENDAR`;
                 </div>
                 <p className="text-[#5a5a5c] leading-relaxed mb-4">{deadline.description}</p>
                 
+                {deadline.id === 6 && (
+                  <a 
+                    href="#latest-programs"
+                    className="inline-flex items-center gap-2 text-red-600 font-bold hover:gap-3 transition-all group/btn"
+                  >
+                    Explore All 7 Programs &amp; Apply <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+
                 {deadline.id === 5 && (
                   <button 
                     onClick={() => setSelectedProgram(deadline)}
