@@ -26,6 +26,7 @@ import { useState } from 'react';
 import { cityUniversities } from '../constants/universities';
 import { WHATSAPP_LINK } from '../constants';
 import { useTranslation } from 'react-i18next';
+import SEOHead from '../components/SEOHead';
 
 export default function UniversityDetail() {
   const { t } = useTranslation();
@@ -121,6 +122,22 @@ export default function UniversityDetail() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 overflow-x-hidden pt-20">
+      <SEOHead
+        title={`${foundUni.name} (${foundCity.name}) | Study in China – Nihao.edu`}
+        description={`Apply to ${foundUni.name} in ${foundCity.name}, China with Nihao.edu. Explore English-taught majors, CSC & university scholarships, and international admissions support.`}
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollegeOrUniversity',
+            name: foundUni.name,
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: foundCity.name,
+              addressCountry: 'CN',
+            },
+          },
+        ]}
+      />
       {/* Lightbox */}
       <AnimatePresence>
         {activeImage && (

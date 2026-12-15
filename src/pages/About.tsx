@@ -3,6 +3,7 @@ import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Users, Building2, GraduationCap, Globe2, MapPin, Instagram, Youtube, Volume2, VolumeX } from 'lucide-react';
 import { INSTAGRAM_LINK, YOUTUBE_LINK } from '../constants';
+import SEOHead from '../components/SEOHead';
 
 export default function About() {
   const { t } = useTranslation();
@@ -182,6 +183,18 @@ export default function About() {
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-white">
+      <SEOHead
+        title="About Nihao.edu | Hangzhou Study in China Admissions Team"
+        description="Meet Nihao.edu's Hangzhou headquarters and global admissions advisors supporting students from Thailand, Russia, India, Pakistan, Africa, Europe & North America."
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About Nihao.edu – Global Study in China Consultancy',
+            url: 'https://nihaoedu.org/about',
+          },
+        ]}
+      />
       {/* Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
         <div className="text-center max-w-3xl mx-auto">

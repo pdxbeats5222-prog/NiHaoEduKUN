@@ -21,7 +21,7 @@ import {
   ChevronDown
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Helmet } from 'react-helmet-async';
+import SEOHead from '../components/SEOHead';
 import { WHATSAPP_LINK } from '../constants';
 
 interface PartnerFormData {
@@ -247,13 +247,18 @@ export default function BecomePartner() {
 
   return (
     <div className="pt-28 pb-24 min-h-screen bg-[#fafafc]">
-      <Helmet>
-        <title>Become a Recruitment Partner | Nihao Education China</title>
-        <meta 
-          name="description" 
-          content="Partner with Nihao Education in Hangzhou. Direct university admissions in China, high commission payouts, JW202 visa speed, and full on-ground student care." 
-        />
-      </Helmet>
+      <SEOHead
+        title="Become a Partner Agency | Nihao.edu Study in China"
+        description="Partner with Nihao Education in Hangzhou for direct Chinese university admissions, fast JW202 processing, and global student recruitment support."
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: 'Become a Study in China Recruitment Partner – Nihao.edu',
+            url: 'https://nihaoedu.org/become-a-partner',
+          },
+        ]}
+      />
 
       {/* Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
@@ -618,7 +623,7 @@ export default function BecomePartner() {
                     </button>
                     <p className="text-center text-xs text-gray-500 mt-3 flex items-center justify-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <span>Direct connection to Hangzhou HQ admissions desk (WhatsApp: +86 15757735400)</span>
+                      <span>Direct connection to Hangzhou HQ admissions desk (WhatsApp: +86 15968141445)</span>
                     </p>
                   </div>
                 </motion.form>
@@ -686,7 +691,7 @@ export default function BecomePartner() {
                         Generated WhatsApp Transmission Preview
                       </span>
                       <span className="text-[11px] text-gray-400 font-mono">
-                        Target: +86 15757735400
+                        Target: +86 15968141445
                       </span>
                     </div>
                     <pre className="font-mono text-xs text-gray-800 whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto bg-white p-4 rounded-xl border border-gray-200 shadow-inner">
@@ -737,7 +742,7 @@ export default function BecomePartner() {
                   <div>
                     <span className="text-stone-400 block text-[10px] uppercase font-bold">Official WhatsApp</span>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-mono text-white hover:text-emerald-400 transition-colors">
-                      +86 15757735400
+                      +86 15968141445
                     </a>
                   </div>
                 </div>

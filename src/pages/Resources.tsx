@@ -25,6 +25,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import RequiredDocuments from '../components/RequiredDocuments';
+import SEOHead from '../components/SEOHead';
 
 export default function Resources() {
   const { t } = useTranslation();
@@ -153,7 +154,7 @@ export default function Resources() {
       "description": "Nihao Education study-in-China counseling provides certified admissions advice, university catalogs, visa checks, and full study-grant processing.",
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+86-157-5773-5400",
+        "telephone": "+86-159-6814-1445",
         "contactType": "admissions office"
       }
     },
@@ -245,6 +246,18 @@ Disclaimer: Always check with your local embassy for the most up-to-date require
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-white">
+      <SEOHead
+        title="Study in China Guides, CSC Scholarships & Visa Resources"
+        description="Complete Study in China directory: CSC scholarship application guides, required documents checklist, X1/X2 student visa instructions, and English-taught majors."
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: 'Study in China Application & Scholarship Resources – Nihao.edu',
+            url: 'https://nihaoedu.org/resources',
+          },
+        ]}
+      />
       {/* 
         1. COMPLETE SEMANTIC HEADER HIERARCHY (H1) 
         Rich keywords are naturally integrated into the top page flow.

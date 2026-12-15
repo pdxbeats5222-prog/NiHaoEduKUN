@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { visaFaqsEn, visaFaqsZh } from '../constants/visaFaq';
 import VisaChecklist from '../components/VisaChecklist';
 import RequiredDocuments from '../components/RequiredDocuments';
+import SEOHead from '../components/SEOHead';
 
 export default function Services() {
   const { t, i18n } = useTranslation();
@@ -16,6 +17,36 @@ export default function Services() {
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-white">
+      <SEOHead
+        title="Study in China Services, Visa Checklist & Arrival Support"
+        description="University placement, CSC scholarship guidance, HSK language training, X1/X2 student visa checklist, and 48-hour Hangzhou arrival support by Nihao.edu."
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'Study in China Admissions, Scholarship & Student Visa Support',
+            provider: {
+              '@type': 'EducationalOrganization',
+              name: 'Nihao.edu',
+              url: 'https://nihaoedu.org/',
+            },
+            areaServed: [
+              'Thailand',
+              'Russia',
+              'India',
+              'Pakistan',
+              'Bangladesh',
+              'Nepal',
+              'Kazakhstan',
+              'Singapore',
+              'United States',
+              'Canada',
+              'Africa',
+              'Europe',
+            ],
+          },
+        ]}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20 text-center">
         <h1 className="text-4xl md:text-6xl font-bold text-[#1d1d1f] tracking-tight mb-6">{t('Our Services.')}</h1>
         <p className="text-xl text-[#86868b] max-w-3xl mx-auto">

@@ -3,6 +3,7 @@ import { Mail, Phone, MapPin, CheckCircle2, MessageCircle, Copy, Check, ArrowRig
 import { motion, AnimatePresence } from 'motion/react';
 import { useLocation } from 'react-router-dom';
 import { WHATSAPP_LINK } from '../constants';
+import SEOHead from '../components/SEOHead';
 
 export default function Contact() {
   const location = useLocation();
@@ -73,6 +74,18 @@ export default function Contact() {
 
   return (
     <div className="pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen">
+      <SEOHead
+        title="Apply to Study in China | Contact Nihao.edu Admissions"
+        description="Start your free Study in China application with Nihao.edu. Get matched with Chinese universities, CSC scholarships, and language programs for your budget."
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact Nihao.edu – Study in China Admissions',
+            url: 'https://nihaoedu.org/contact',
+          },
+        ]}
+      />
       <div className="text-center mb-12">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold mb-4">
           <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
@@ -354,11 +367,11 @@ export default function Contact() {
             <div className="space-y-3 text-sm text-[#86868b]">
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#1d1d1f] shrink-0" />
-                <span className="text-[#1d1d1f] font-medium">+86 15757735400</span>
+                <span className="text-[#1d1d1f] font-medium">+86 15968141445</span>
               </div>
               <div className="flex items-center gap-3">
                 <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span className="text-[#1d1d1f] font-medium">WhatsApp: +86 15757735400</span>
+                <span className="text-[#1d1d1f] font-medium">WhatsApp: +86 15968141445</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-[#1d1d1f] shrink-0" />

@@ -45,7 +45,7 @@ export default function Footer() {
               <li><Link to="/about" className="hover:text-amber-400 transition-colors">Meet the Team</Link></li>
               <li><Link to="/resources" className="hover:text-amber-400 transition-colors">Student Resources</Link></li>
               <li><Link to="/become-a-partner" className="text-amber-400 hover:text-amber-300 font-semibold transition-colors">Become a Partner</Link></li>
-              <li><a href="https://wa.me/8615757735400" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Get Your Place</a></li>
+              <li><a href="https://wa.me/8615968141445" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">Get Your Place</a></li>
             </ul>
           </div>
 
@@ -74,7 +74,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 shrink-0 text-amber-400" />
-                <span>+86 15757735400</span>
+                <span>+86 15968141445</span>
               </li>
               <li className="flex items-center gap-3">
                 <Globe className="w-4 h-4 shrink-0 text-amber-400" />

@@ -5,7 +5,7 @@ export default function FloatingChat() {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-auto">
       {/* WhatsApp */}
       <a
-        href="https://wa.me/8615757735400"
+        href="https://wa.me/8615968141445"
         target="_blank"
         rel="noopener noreferrer"
         className="w-13 h-13 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform hover:shadow-xl"

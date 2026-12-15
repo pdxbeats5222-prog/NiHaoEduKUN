@@ -2,9 +2,9 @@ import { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight, Play, BookOpen, Globe2, Briefcase, CheckCircle2, Star, Download, Instagram, Youtube, Info, HelpCircle, Volume2, VolumeX, Video, Calendar, DollarSign, Award, ShieldCheck, Sparkles, GraduationCap, Building2, FileText, MapPin, Handshake } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { WHATSAPP_LINK, INSTAGRAM_LINK, YOUTUBE_LINK } from '../constants';
+import { LATEST_LANGUAGE_PROGRAMS } from '../constants/languagePrograms';
 import Deadlines from '../components/Deadlines';
 import PartnerUniversitiesMarquee from '../components/PartnerUniversitiesMarquee';
 import UniversityMap from '../components/UniversityMap';
@@ -13,6 +13,7 @@ import { ChineseAestheticHeroBanner } from '../components/Chinese3DLantern';
 import { ChineseEducationCrest } from '../components/ChineseEducationCrest';
 import RequiredDocuments from '../components/RequiredDocuments';
 import LatestLanguagePrograms from '../components/LatestLanguagePrograms';
+import SEOHead from '../components/SEOHead';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -64,13 +65,63 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "name": "Nihao.edu",
+    "alternateName": "Nihao Education",
     "url": "https://nihaoedu.org/",
-    "logo": "https://lh3.googleusercontent.com/u/0/d/1mOhv5T049YvaZY11iRie6C5Yxuk0XQC2",
-    "description": "Nihao.edu is a premier educational consultancy specializing in helping international students study in China with expert admissions, scholarship (CSC), and visa (X1/X2) assistance.",
+    "logo": "https://nihaoedu.org/logo2.png",
+    "description": "Nihao.edu is a global Study in China admissions consultancy headquartered in Hangzhou, helping international students from Thailand, Russia, India, Pakistan, Bangladesh, Nepal, Kazakhstan, Singapore, USA, Canada, Africa, and Europe secure Chinese university admissions, CSC scholarships, and X1/X2 student visas.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Block A, Xipei Education Building, 280 Xuelin St, Xiasha Higher Education Zone",
+      "addressLocality": "Hangzhou",
+      "addressRegion": "Zhejiang",
+      "addressCountry": "CN"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+86-159-6814-1445",
+      "email": "nihaoedu@gmail.com",
+      "contactType": "admissions",
+      "areaServed": [
+        "Thailand",
+        "Russia",
+        "India",
+        "Pakistan",
+        "Bangladesh",
+        "Nepal",
+        "Kazakhstan",
+        "Singapore",
+        "United States",
+        "Canada",
+        "Africa",
+        "Europe"
+      ],
+      "availableLanguage": ["en", "th", "ru", "hi", "zh", "fr", "es", "ar", "pt"]
+    },
     "sameAs": [
       INSTAGRAM_LINK,
       YOUTUBE_LINK
     ]
+  };
+
+  const languageProgramsSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Latest Non-Degree Chinese Language Programs in China",
+    "itemListElement": LATEST_LANGUAGE_PROGRAMS.map((program, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "item": {
+        "@type": "Course",
+        "courseCode": program.code,
+        "name": `${program.title} – ${program.city}, China`,
+        "description": `${program.intake} · ${program.duration} · Tuition: ${program.tuition} · ${program.scholarship}`,
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Nihao.edu",
+          "url": "https://nihaoedu.org/"
+        }
+      }
+    }))
   };
 
   const faqSchema = {
@@ -122,17 +173,11 @@ export default function Home() {
 
   return (
     <div className="w-full">
-      <Helmet>
-        <title>{t('Meta Title Home')}</title>
-        <meta name="description" content={t('Meta Description Home')} />
-        <meta name="keywords" content={t('Meta Keywords Home')} />
-        <script type="application/ld+json">
-          {JSON.stringify(organizationSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(faqSchema)}
-        </script>
-      </Helmet>
+      <SEOHead
+        title="Study in China | Nihao.edu – Admissions & CSC Scholarships"
+        description="Study in China with Nihao.edu. Direct university admissions, CSC scholarships, Chinese language programs & X1/X2 visa support for students worldwide."
+        jsonLd={[organizationSchema, languageProgramsSchema, faqSchema]}
+      />
       {/* Section 1: The Hero Area */}
       <section className="relative pt-32 pb-20 flex flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#f8fafc] via-[#fbfcfd] to-white border-b border-slate-200/60">
         {/* Subtle Architectural Hairline Grid */}
@@ -928,6 +973,78 @@ export default function Home() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
+          {/* Global Admissions Regional Hub (Multi-Country SEO Coverage) */}
+          <div className="mt-16 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/85 shadow-sm">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-slate-200/80">
+              <div>
+                <p className="text-xs font-semibold text-red-700 mb-2">
+                  Global Admissions Desk · Direct Hangzhou HQ Support
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f] tracking-tight">
+                  Study in China from Anywhere in the World
+                </h3>
+              </div>
+              <p className="text-sm text-[#5a5a5c] max-w-md leading-relaxed">
+                Dedicated country advisors supporting university admissions, CSC &amp; provincial scholarships, non-degree Chinese language courses, and embassy X1/X2 visa filing.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  region: 'South & Southeast Asia',
+                  countries: 'Thailand, India, Pakistan, Bangladesh, Nepal & Singapore',
+                  focus:
+                    'English-taught MBBS, Computer Science, AI & Engineering degrees, CSC & Zhejiang scholarships, and March 2027 Chinese language intakes.',
+                },
+                {
+                  region: 'Russia & Central Asia',
+                  countries: 'Russia & Kazakhstan',
+                  focus:
+                    'Dedicated Russian-speaking admissions advisors for HSK language programs, Bachelor/Master degrees, and full tuition-waiver scholarship tracks.',
+                },
+                {
+                  region: 'Africa (All African Countries)',
+                  countries: 'Nigeria, Kenya, Ghana, South Africa, Egypt, Ethiopia & across Africa',
+                  focus:
+                    'Verified university placement, affordable dormitories, JW201/JW202 visa support, and airport pickup across Hangzhou, Shanghai & Guangzhou.',
+                },
+                {
+                  region: 'North America & Europe',
+                  countries: 'United States (USA), Canada & all European countries',
+                  focus:
+                    'Top C9 & Double First-Class university placements, 1-semester or 1-year Mandarin immersion, cultural summer camps, and full arrival onboarding.',
+                },
+              ].map((hub) => (
+                <div
+                  key={hub.region}
+                  className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200/80 flex flex-col justify-between"
+                >
+                  <div>
+                    <h4 className="text-base font-bold text-[#1d1d1f] mb-1.5">
+                      {hub.region}
+                    </h4>
+                    <p className="text-xs font-semibold text-red-700 mb-3 leading-snug">
+                      {hub.countries}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#5a5a5c] leading-relaxed mb-5">
+                      {hub.focus}
+                    </p>
+                  </div>
+                  <Link
+                    to="/contact"
+                    state={{
+                      message: `I am applying to study in China from ${hub.region} (${hub.countries}).`,
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d1d1f] hover:text-red-600 transition-colors"
+                  >
+                    Start Free Assessment
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1382,7 +1499,7 @@ export default function Home() {
                     const program = formData.get('program') || 'Bachelor Degree';
                     
                     const msg = encodeURIComponent(`Hello Nihao.edu! I would like to get my place for free.\n\nName: ${name}\nEmail: ${email}\nWhatsApp: ${whatsapp}\nProgram: ${program}`);
-                    window.open(`https://wa.me/8615757735400?text=${msg}`, '_blank');
+                    window.open(`https://wa.me/8615968141445?text=${msg}`, '_blank');
                   }}
                   className="space-y-4"
                 >

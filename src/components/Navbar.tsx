@@ -1,10 +1,31 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Globe, Bell, ChevronDown, Video, Award, MapPin, MessageCircle, ArrowRight, Calendar } from 'lucide-react';
+import {
+  Menu,
+  X,
+  Globe,
+  Bell,
+  ChevronDown,
+  Video,
+  Award,
+  MapPin,
+  MessageCircle,
+  ArrowRight,
+  Calendar,
+  Newspaper,
+  GraduationCap,
+  FileCheck2,
+  Landmark,
+  Flame,
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { WHATSAPP_LINK } from '../constants';
 import { LATEST_LANGUAGE_PROGRAMS, buildProgramWhatsAppUrl } from '../constants/languagePrograms';
+import {
+  STUDY_CHINA_NEWS,
+  buildNewsWhatsAppUrl,
+  type NewsCategory,
+} from '../constants/notificationNews';
 import { BookVideoCallModal } from './BookVideoCallModal';
 
 export default function Navbar() {
@@ -12,11 +33,17 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [notifTab, setNotifTab] = useState<'news' | 'programs'>('news');
+  const [expandedNewsId, setExpandedNewsId] = useState<string | null>(
+    STUDY_CHINA_NEWS[0]?.id ?? null
+  );
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const notifContainerRef = useRef<HTMLDivElement>(null);
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const totalNotifCount = STUDY_CHINA_NEWS.length + LATEST_LANGUAGE_PROGRAMS.length;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -85,6 +112,35 @@ export default function Navbar() {
       const el = document.getElementById('deadlines');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 120);
+  };
+
+  const handleNavigateTarget = (target: string) => {
+    setIsNotifOpen(false);
+    setIsMobileMenuOpen(false);
+    navigate(target);
+    const hashIndex = target.indexOf('#');
+    if (hashIndex !== -1) {
+      const hashId = target.slice(hashIndex + 1);
+      setTimeout(() => {
+        const el = document.getElementById(hashId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 140);
+    }
+  };
+
+  const getCategoryMeta = (category: NewsCategory) => {
+    switch (category) {
+      case 'CSC Scholarship':
+        return { color: 'text-red-700', Icon: Award };
+      case 'Provincial Aid':
+        return { color: 'text-amber-700', Icon: Landmark };
+      case 'Visa & JW202':
+        return { color: 'text-emerald-700', Icon: FileCheck2 };
+      case '2027 Intake':
+        return { color: 'text-orange-700', Icon: Flame };
+      default:
+        return { color: 'text-blue-700', Icon: GraduationCap };
+    }
   };
 
   const navLinks = [
@@ -201,13 +257,13 @@ export default function Navbar() {
                 type="button"
                 data-notif-trigger="true"
                 onClick={handleToggleNotifications}
-                aria-label="Open latest program notifications"
+                aria-label="Open Study in China news and latest program notifications"
                 aria-expanded={isNotifOpen}
                 className="relative p-2 text-[#1d1d1f] hover:text-[#0071e3] transition-colors rounded-full hover:bg-white/50 group cursor-pointer"
               >
                 <Bell className="w-5 h-5 text-gray-600 group-hover:text-red-600 group-hover:rotate-12 transition-transform" />
                 <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 bg-red-600 text-white text-[10px] font-bold rounded-full border-2 border-white flex items-center justify-center tabular-nums">
-                  {LATEST_LANGUAGE_PROGRAMS.length}
+                  {totalNotifCount}
                 </span>
               </button>
 
@@ -234,13 +290,13 @@ export default function Navbar() {
               type="button"
               data-notif-trigger="true"
               onClick={handleToggleNotifications}
-              aria-label="Open latest program notifications"
+              aria-label="Open Study in China news and latest program notifications"
               aria-expanded={isNotifOpen}
               className="relative p-1.5 text-[#1d1d1f] hover:text-red-600 transition-colors rounded-full cursor-pointer"
             >
               <Bell className="w-4 h-4 text-gray-600" />
               <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] px-1 bg-red-600 text-white text-[9px] font-bold rounded-full border border-white flex items-center justify-center tabular-nums">
-                {LATEST_LANGUAGE_PROGRAMS.length}
+                {totalNotifCount}
               </span>
             </button>
             <button
@@ -261,7 +317,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Latest Programs Notifications Panel (Desktop & Mobile) */}
+      {/* Study in China News & Latest Programs Notification Panel (Desktop & Mobile) */}
       <div ref={notifContainerRef} className="mx-auto w-full max-w-7xl relative">
         <AnimatePresence>
           {isNotifOpen && (
@@ -270,16 +326,16 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.97 }}
               transition={{ duration: 0.18 }}
-              className="pointer-events-auto absolute right-0 mt-3 w-full sm:w-[440px] max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_24px_64px_rgba(15,23,42,0.16)] rounded-[1.75rem] overflow-hidden z-50"
+              className="pointer-events-auto absolute right-0 mt-3 w-full sm:w-[460px] max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-2xl border border-slate-200/90 shadow-[0_24px_64px_rgba(15,23,42,0.16)] rounded-[1.75rem] overflow-hidden z-50"
             >
               {/* Panel Header */}
               <div className="bg-[#18181b] px-5 py-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold text-amber-300 tracking-wide">
-                    Latest Program Updates · 2027 Intakes
+                    Study in China · CSC & 2027 Alerts
                   </p>
                   <h3 className="text-base font-bold !text-white leading-tight mt-0.5">
-                    7 Chinese Language Programs Open
+                    News, Scholarships & Intakes
                   </h3>
                 </div>
                 <button
@@ -292,65 +348,208 @@ export default function Navbar() {
                 </button>
               </div>
 
-              {/* Scrollable Notification List */}
-              <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-100">
-                {LATEST_LANGUAGE_PROGRAMS.map((program) => (
-                  <div
-                    key={program.code}
-                    className="p-4 hover:bg-[#f8fafc] transition-colors flex items-start justify-between gap-3"
+              {/* Segmented Tab Switcher */}
+              <div className="px-3.5 py-2.5 bg-[#f8fafc] border-b border-slate-200/80 grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setNotifTab('news')}
+                  className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    notifTab === 'news'
+                      ? 'bg-[#18181b] text-white shadow-sm'
+                      : 'bg-white text-[#5a5a5c] hover:text-[#1d1d1f] border border-slate-200/80'
+                  }`}
+                >
+                  <Newspaper className="w-3.5 h-3.5 shrink-0" />
+                  <span>News & CSC</span>
+                  <span
+                    className={`ml-0.5 text-[10px] font-bold tabular-nums ${
+                      notifTab === 'news' ? 'text-amber-300' : 'text-red-600'
+                    }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => handleOpenProgramInWebsite(program.code)}
-                      className="text-left flex-1 min-w-0 cursor-pointer group"
-                    >
-                      <div className="flex items-center gap-2 text-[11px] text-[#5a5a5c] mb-1 flex-wrap">
-                        <span className="font-mono font-bold text-red-700 tabular-nums">
-                          {program.code}
-                        </span>
-                        <span aria-hidden="true" className="text-slate-300">·</span>
-                        <span className="inline-flex items-center gap-0.5 font-semibold text-[#1d1d1f]">
-                          <MapPin className="w-3 h-3 text-red-600" />
-                          {program.city}
-                        </span>
-                        {program.hasScholarship && (
-                          <>
-                            <span aria-hidden="true" className="text-slate-300">·</span>
-                            <span className="inline-flex items-center gap-0.5 font-bold text-amber-700">
-                              <Award className="w-3 h-3 text-amber-600" />
-                              Scholarship
-                            </span>
-                          </>
-                        )}
-                      </div>
-                      <p className="text-sm font-bold text-[#1d1d1f] group-hover:text-red-700 transition-colors leading-snug">
-                        {program.title}
-                      </p>
-                      <p className="text-xs text-[#5a5a5c] mt-1 tabular-nums">
-                        {program.intake} · <strong className="text-[#1d1d1f]">{program.tuition}</strong>
-                      </p>
-                    </button>
+                    ({STUDY_CHINA_NEWS.length})
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setNotifTab('programs')}
+                  className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    notifTab === 'programs'
+                      ? 'bg-[#18181b] text-white shadow-sm'
+                      : 'bg-white text-[#5a5a5c] hover:text-[#1d1d1f] border border-slate-200/80'
+                  }`}
+                >
+                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                  <span>Language Programs</span>
+                  <span
+                    className={`ml-0.5 text-[10px] font-bold tabular-nums ${
+                      notifTab === 'programs' ? 'text-amber-300' : 'text-red-600'
+                    }`}
+                  >
+                    ({LATEST_LANGUAGE_PROGRAMS.length})
+                  </span>
+                </button>
+              </div>
 
-                    <div className="flex flex-col gap-1.5 shrink-0 pt-0.5">
-                      <a
-                        href={buildProgramWhatsAppUrl(program)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white text-[11px] font-bold transition-colors flex items-center justify-center gap-1 whitespace-nowrap"
+              {/* Scrollable Notification Feed */}
+              <div className="max-h-[58vh] overflow-y-auto divide-y divide-slate-100">
+                {notifTab === 'news'
+                  ? STUDY_CHINA_NEWS.map((item) => {
+                      const isExpanded = expandedNewsId === item.id;
+                      const { color, Icon } = getCategoryMeta(item.category);
+
+                      return (
+                        <div
+                          key={item.id}
+                          className="p-4 hover:bg-[#f8fafc] transition-colors"
+                        >
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedNewsId(isExpanded ? null : item.id)
+                            }
+                            aria-expanded={isExpanded}
+                            className="w-full text-left cursor-pointer group"
+                          >
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                              <div className="flex items-center gap-1.5 text-[11px] flex-wrap">
+                                <span
+                                  className={`inline-flex items-center gap-1 font-bold ${color}`}
+                                >
+                                  <Icon className="w-3 h-3 shrink-0" />
+                                  {item.category}
+                                </span>
+                                <span aria-hidden="true" className="text-slate-300">
+                                  ·
+                                </span>
+                                <span className="text-[#5a5a5c] font-medium tabular-nums">
+                                  {item.date}
+                                </span>
+                                {item.isHot && (
+                                  <>
+                                    <span aria-hidden="true" className="text-slate-300">
+                                      ·
+                                    </span>
+                                    <span className="font-extrabold text-red-600 tracking-wide">
+                                      NEW
+                                    </span>
+                                  </>
+                                )}
+                              </div>
+                              <ChevronDown
+                                className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
+                                  isExpanded ? 'rotate-180 text-[#1d1d1f]' : ''
+                                }`}
+                              />
+                            </div>
+
+                            <p className="text-sm font-bold text-[#1d1d1f] group-hover:text-red-700 transition-colors leading-snug">
+                              {item.title}
+                            </p>
+                            <p className="text-xs text-[#5a5a5c] mt-1 leading-relaxed">
+                              {item.summary}
+                            </p>
+                          </button>
+
+                          {isExpanded && (
+                            <div className="mt-3 pt-3 border-t border-slate-200/70 space-y-2">
+                              <ul className="space-y-1.5 text-xs text-[#3a3a3c] leading-relaxed">
+                                {item.details.map((point, idx) => (
+                                  <li key={idx} className="flex items-start gap-2">
+                                    <span
+                                      aria-hidden="true"
+                                      className="mt-1.5 w-1.5 h-1.5 rounded-full bg-red-600 shrink-0"
+                                    />
+                                    <span>{point}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          <div className="mt-3 flex items-center gap-2">
+                            <a
+                              href={buildNewsWhatsAppUrl(item)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white text-[11px] font-bold transition-colors inline-flex items-center gap-1 whitespace-nowrap"
+                            >
+                              <MessageCircle className="w-3 h-3 shrink-0" />
+                              {item.whatsappLabel}
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => handleNavigateTarget(item.actionTarget)}
+                              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                            >
+                              <span>{item.actionLabel}</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })
+                  : LATEST_LANGUAGE_PROGRAMS.map((program) => (
+                      <div
+                        key={program.code}
+                        className="p-4 hover:bg-[#f8fafc] transition-colors flex items-start justify-between gap-3"
                       >
-                        <MessageCircle className="w-3 h-3 shrink-0" />
-                        Apply
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => handleOpenProgramInWebsite(program.code)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
-                      >
-                        Details
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                        <button
+                          type="button"
+                          onClick={() => handleOpenProgramInWebsite(program.code)}
+                          className="text-left flex-1 min-w-0 cursor-pointer group"
+                        >
+                          <div className="flex items-center gap-2 text-[11px] text-[#5a5a5c] mb-1 flex-wrap">
+                            <span className="font-mono font-bold text-red-700 tabular-nums">
+                              {program.code}
+                            </span>
+                            <span aria-hidden="true" className="text-slate-300">
+                              ·
+                            </span>
+                            <span className="inline-flex items-center gap-0.5 font-semibold text-[#1d1d1f]">
+                              <MapPin className="w-3 h-3 text-red-600" />
+                              {program.city}
+                            </span>
+                            {program.hasScholarship && (
+                              <>
+                                <span aria-hidden="true" className="text-slate-300">
+                                  ·
+                                </span>
+                                <span className="inline-flex items-center gap-0.5 font-bold text-amber-700">
+                                  <Award className="w-3 h-3 text-amber-600" />
+                                  Scholarship
+                                </span>
+                              </>
+                            )}
+                          </div>
+                          <p className="text-sm font-bold text-[#1d1d1f] group-hover:text-red-700 transition-colors leading-snug">
+                            {program.title}
+                          </p>
+                          <p className="text-xs text-[#5a5a5c] mt-1 tabular-nums">
+                            {program.intake} ·{' '}
+                            <strong className="text-[#1d1d1f]">{program.tuition}</strong>
+                          </p>
+                        </button>
+
+                        <div className="flex flex-col gap-1.5 shrink-0 pt-0.5">
+                          <a
+                            href={buildProgramWhatsAppUrl(program)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#128C7E] text-white text-[11px] font-bold transition-colors flex items-center justify-center gap-1 whitespace-nowrap"
+                          >
+                            <MessageCircle className="w-3 h-3 shrink-0" />
+                            Apply
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => handleOpenProgramInWebsite(program.code)}
+                            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                          >
+                            Details
+                          </button>
+                        </div>
+                      </div>
+                    ))}
               </div>
 
               {/* Panel Footer Actions */}
