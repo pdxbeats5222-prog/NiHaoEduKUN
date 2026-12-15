@@ -153,7 +153,7 @@ export default function Resources() {
       "description": "Nihao Education study-in-China counseling provides certified admissions advice, university catalogs, visa checks, and full study-grant processing.",
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+86-159-6814-1445",
+        "telephone": "+86-157-5773-5400",
         "contactType": "admissions office"
       }
     },

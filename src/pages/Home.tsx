@@ -1382,7 +1382,7 @@ export default function Home() {
                     const program = formData.get('program') || 'Bachelor Degree';
                     
                     const msg = encodeURIComponent(`Hello Nihao.edu! I would like to get my place for free.\n\nName: ${name}\nEmail: ${email}\nWhatsApp: ${whatsapp}\nProgram: ${program}`);
-                    window.open(`https://wa.me/8615968141445?text=${msg}`, '_blank');
+                    window.open(`https://wa.me/8615757735400?text=${msg}`, '_blank');
                   }}
                   className="space-y-4"
                 >

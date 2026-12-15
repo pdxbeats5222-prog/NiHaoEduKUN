@@ -618,7 +618,7 @@ export default function BecomePartner() {
                     </button>
                     <p className="text-center text-xs text-gray-500 mt-3 flex items-center justify-center gap-1.5">
                       <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <span>Direct connection to Hangzhou HQ admissions desk (WhatsApp: +86 15968141445)</span>
+                      <span>Direct connection to Hangzhou HQ admissions desk (WhatsApp: +86 15757735400)</span>
                     </p>
                   </div>
                 </motion.form>
@@ -686,7 +686,7 @@ export default function BecomePartner() {
                         Generated WhatsApp Transmission Preview
                       </span>
                       <span className="text-[11px] text-gray-400 font-mono">
-                        Target: +86 15968141445
+                        Target: +86 15757735400
                       </span>
                     </div>
                     <pre className="font-mono text-xs text-gray-800 whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto bg-white p-4 rounded-xl border border-gray-200 shadow-inner">
@@ -737,7 +737,7 @@ export default function BecomePartner() {
                   <div>
                     <span className="text-stone-400 block text-[10px] uppercase font-bold">Official WhatsApp</span>
                     <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="font-mono text-white hover:text-emerald-400 transition-colors">
-                      +86 15968141445
+                      +86 15757735400
                     </a>
                   </div>
                 </div>

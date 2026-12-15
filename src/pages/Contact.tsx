@@ -354,11 +354,11 @@ export default function Contact() {
             <div className="space-y-3 text-sm text-[#86868b]">
               <div className="flex items-center gap-3">
                 <Phone className="w-4 h-4 text-[#1d1d1f] shrink-0" />
-                <span className="text-[#1d1d1f] font-medium">+86 15968141445</span>
+                <span className="text-[#1d1d1f] font-medium">+86 15757735400</span>
               </div>
               <div className="flex items-center gap-3">
                 <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span className="text-[#1d1d1f] font-medium">WhatsApp: +86 15968141445</span>
+                <span className="text-[#1d1d1f] font-medium">WhatsApp: +86 15757735400</span>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-[#1d1d1f] shrink-0" />
