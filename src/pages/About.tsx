@@ -184,8 +184,12 @@ export default function About() {
   return (
     <div className="pt-32 pb-24 min-h-screen bg-white">
       <SEOHead
-        title="About Nihao.edu | Hangzhou Study in China Admissions Team"
-        description="Meet Nihao.edu's Hangzhou headquarters and global admissions advisors supporting students from Thailand, Russia, India, Pakistan, Africa, Europe & North America."
+        title="About Nihao.edu | Hangzhou Admissions Team"
+        description="Meet Nihao.edu's Hangzhou headquarters and global advisors supporting students from Asia, Russia, Africa, Europe & North America."
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ]}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -261,7 +265,9 @@ export default function About() {
           >
             <img 
               src="/about_hero.jpg" 
-              alt="" 
+              alt="Nihao Education Hangzhou campus video background preview" 
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover blur-xl scale-110"
               referrerPolicy="no-referrer"
             />
@@ -336,7 +342,9 @@ export default function About() {
             <div className="relative">
               <img 
                 src="https://lh3.googleusercontent.com/u/0/d/1N1WnU1yDWxOZrk5Dr29eUSiFG9nbSZHG" 
-                alt="Nihao Education Team" 
+                alt="Nihao Education Team in Hangzhou" 
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="rounded-[2rem] shadow-xl w-full object-cover h-[400px]"
                 onError={(e) => {
@@ -395,7 +403,9 @@ export default function About() {
               >
                 <img 
                   src={member.image} 
-                  alt={member.name} 
+                  alt={`${member.name} - ${member.role} at Nihao.edu`} 
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer" 
                   className="w-full h-64 object-cover pointer-events-none" 
                   onError={(e) => {

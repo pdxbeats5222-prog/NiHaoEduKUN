@@ -18,8 +18,12 @@ export default function Services() {
   return (
     <div className="pt-32 pb-24 min-h-screen bg-white">
       <SEOHead
-        title="Study in China Services, Visa Checklist & Arrival Support"
-        description="University placement, CSC scholarship guidance, HSK language training, X1/X2 student visa checklist, and 48-hour Hangzhou arrival support by Nihao.edu."
+        title="Study in China Services & Arrival Help | Nihao.edu"
+        description="University placement, CSC scholarship guidance, HSK training, X1/X2 student visa checklist, and 48-hour Hangzhou arrival support by Nihao.edu."
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]}
         jsonLd={[
           {
             '@context': 'https://schema.org',

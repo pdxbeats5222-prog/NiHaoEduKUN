@@ -123,8 +123,13 @@ export default function UniversityDetail() {
   return (
     <div className="min-h-screen bg-white text-slate-900 selection:bg-blue-100 overflow-x-hidden pt-20">
       <SEOHead
-        title={`${foundUni.name} (${foundCity.name}) | Study in China – Nihao.edu`}
-        description={`Apply to ${foundUni.name} in ${foundCity.name}, China with Nihao.edu. Explore English-taught majors, CSC & university scholarships, and international admissions support.`}
+        title={`${foundUni.name} Admissions | Nihao.edu`.slice(0, 60)}
+        description={`Apply to ${foundUni.name} in ${foundCity.name}, China. Explore English-taught majors, CSC & university scholarships, and student visa guidance.`.slice(0, 155)}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Universities', path: '/english-taught-universities-china' },
+          { name: foundUni.name, path: `/university/${encodeURIComponent(foundUni.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''))}` },
+        ]}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -279,6 +284,8 @@ export default function UniversityDetail() {
                   <img 
                     src={foundCity.cityImage} 
                     alt={`${foundCity.name} city view`} 
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                   />
@@ -313,7 +320,7 @@ export default function UniversityDetail() {
                       onClick={() => setActiveImage(img)}
                       className="relative rounded-[32px] overflow-hidden aspect-[4/3] border border-slate-200 cursor-zoom-in group shadow-lg"
                     >
-                      <img src={img} alt={`Campus view ${i}`} referrerPolicy="no-referrer" className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" />
+                      <img src={img} alt={`${foundUni.name} campus view ${i + 1}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
                         <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center">
                           <Plus className="w-5 h-5 text-white" />

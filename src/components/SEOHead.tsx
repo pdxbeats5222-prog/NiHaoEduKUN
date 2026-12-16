@@ -2,17 +2,21 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface SEOHeadProps {
   title: string;
   description: string;
-  keywords?: string;
   image?: string;
   type?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown>[];
 }
 
-const DEFAULT_KEYWORDS =
-  'Study in China, Chinese Government Scholarship CSC, Study in China from Thailand, Study in China from Russia, Study in China from India, Study in China from Pakistan, Study in China from Bangladesh, Study in China from Nepal, Study in China from Kazakhstan, Study in China from Africa, Study in China from USA, Study in China from Canada, Study in China from Singapore, Study in China from Europe, English Taught Universities in China, Chinese Language Programs China, X1 X2 Student Visa China, Nihao.edu';
+const SITE_ORIGIN = 'https://nihaoedu.org';
 
 const HREFLANG_LOCALES = [
   'x-default',
@@ -42,46 +46,51 @@ const HREFLANG_LOCALES = [
 export default function SEOHead({
   title,
   description,
-  keywords,
   image,
   type = 'website',
+  breadcrumbs,
   jsonLd = [],
 }: SEOHeadProps) {
   const location = useLocation();
   const { i18n } = useTranslation();
 
-  const origin =
-    typeof window !== 'undefined' && window.location.origin
-      ? window.location.origin
-      : 'https://nihaoedu.org';
   const cleanPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
-  const canonicalUrl = `${origin}${cleanPath}`;
+  const canonicalUrl = `${SITE_ORIGIN}${cleanPath}`;
   const ogImage = image
     ? image.startsWith('http')
       ? image
-      : `${origin}${image}`
-    : `${origin}/about_hero.jpg`;
-  const activeLang = (i18n.language || 'en').split('-')[0];
+      : `${SITE_ORIGIN}${image}`
+    : `${SITE_ORIGIN}/about_hero.jpg`;
+  const activeLang = (i18n.language || 'en').split('-')[0] || 'en';
+
+  const schemas: Record<string, unknown>[] = [...jsonLd];
+
+  if (breadcrumbs && breadcrumbs.length > 0) {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((crumb, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: crumb.name,
+        item: `${SITE_ORIGIN}${crumb.path === '/' ? '/' : crumb.path}`,
+      })),
+    });
+  }
 
   return (
     <Helmet htmlAttributes={{ lang: activeLang }}>
       <title>{title}</title>
       <meta name="description" content={description} />
-      <meta name="keywords" content={keywords || DEFAULT_KEYWORDS} />
       <meta
         name="robots"
         content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
       />
       <link rel="canonical" href={canonicalUrl} />
 
-      {/* International hreflang targeting across Asia, Russia/CIS, Africa, North America & Europe */}
+      {/* International hreflang targeting */}
       {HREFLANG_LOCALES.map((locale) => (
-        <link
-          key={locale}
-          rel="alternate"
-          hrefLang={locale}
-          href={canonicalUrl}
-        />
+        <link key={locale} rel="alternate" hrefLang={locale} href={canonicalUrl} />
       ))}
 
       {/* OpenGraph */}
@@ -107,7 +116,7 @@ export default function SEOHead({
       <meta name="twitter:image" content={ogImage} />
 
       {/* Structured Data (JSON-LD) */}
-      {jsonLd.map((schema, idx) => (
+      {schemas.map((schema, idx) => (
         <script key={idx} type="application/ld+json">
           {JSON.stringify(schema)}
         </script>

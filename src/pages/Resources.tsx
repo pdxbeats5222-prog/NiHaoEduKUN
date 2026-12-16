@@ -247,8 +247,12 @@ Disclaimer: Always check with your local embassy for the most up-to-date require
   return (
     <div className="pt-32 pb-24 min-h-screen bg-white">
       <SEOHead
-        title="Study in China Guides, CSC Scholarships & Visa Resources"
-        description="Complete Study in China directory: CSC scholarship application guides, required documents checklist, X1/X2 student visa instructions, and English-taught majors."
+        title="Study in China Resources, Visas & CSC | Nihao.edu"
+        description="Complete Study in China directory: CSC scholarship guides, required documents checklist, X1/X2 student visa steps, and English-taught majors."
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Resources', path: '/resources' },
+        ]}
         jsonLd={[
           {
             '@context': 'https://schema.org',

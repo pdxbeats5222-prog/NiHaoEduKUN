@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Play, BookOpen, Globe2, Briefcase, CheckCircle2, Star, Download, Instagram, Youtube, Info, HelpCircle, Volume2, VolumeX, Video, Calendar, DollarSign, Award, ShieldCheck, Sparkles, GraduationCap, Building2, FileText, MapPin, Handshake } from 'lucide-react';
+import { ArrowRight, Play, BookOpen, Globe2, Briefcase, CheckCircle2, Star, Download, Instagram, Youtube, Info, HelpCircle, Volume2, VolumeX, Video, Calendar, DollarSign, Award, ShieldCheck, Sparkles, GraduationCap, Building2, FileText, MapPin, Handshake, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { WHATSAPP_LINK, INSTAGRAM_LINK, YOUTUBE_LINK } from '../constants';
 import { LATEST_LANGUAGE_PROGRAMS } from '../constants/languagePrograms';
+import { COUNTRY_AND_TOPIC_NAV_LINKS } from '../constants/seoPages';
 import Deadlines from '../components/Deadlines';
 import PartnerUniversitiesMarquee from '../components/PartnerUniversitiesMarquee';
 import UniversityMap from '../components/UniversityMap';
@@ -167,6 +168,14 @@ export default function Home() {
           "@type": "Answer",
           "text": "International students can expect to spend between $300 to $700 USD per month depending on the city. Cities like Shanghai and Beijing are more expensive, while Hangzhou, Nanjing, and inland cities offer a very high quality of life at a lower cost."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I study in China without HSK?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, you can study in China without HSK by choosing accredited English-taught Bachelor's, Master's, PhD, or MBBS programs, or by enrolling in a beginner non-degree Chinese language course in Hangzhou or Guangzhou starting from zero Mandarin."
+        }
       }
     ]
   };
@@ -174,8 +183,8 @@ export default function Home() {
   return (
     <div className="w-full">
       <SEOHead
-        title="Study in China | Nihao.edu – Admissions & CSC Scholarships"
-        description="Study in China with Nihao.edu. Direct university admissions, CSC scholarships, Chinese language programs & X1/X2 visa support for students worldwide."
+        title="Study in China 2027 | CSC Scholarships & Admissions – Nihao.edu"
+        description="Free help with Chinese university admission, CSC scholarships, language programs and X1 visa. Students from 100+ countries. Apply with Nihao.edu."
         jsonLd={[organizationSchema, languageProgramsSchema, faqSchema]}
       />
       {/* Section 1: The Hero Area */}
@@ -236,6 +245,17 @@ export default function Home() {
                   <Sparkles className="w-5 h-5 text-amber-200 group-hover:rotate-12 transition-transform" />
                   <span className="tracking-tight">Start Your Free Application</span>
                 </Link>
+
+                {/* Above-the-fold WhatsApp Free Consultation CTA */}
+                <a
+                  href={`${WHATSAPP_LINK}?text=${encodeURIComponent('Hello Nihao Education! I would like a Free Consultation about studying in China for 2027.')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto bg-[#25D366] hover:bg-[#128C7E] text-white px-7 py-4 rounded-full font-bold text-base shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2.5 text-center cursor-pointer"
+                >
+                  <MessageCircle className="w-5 h-5 shrink-0" />
+                  <span className="tracking-tight">Free Consultation</span>
+                </a>
 
                 {/* Become a Partner Button */}
                 <Link 
@@ -304,6 +324,8 @@ export default function Home() {
                     <img 
                       src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=900" 
                       alt="International Student studying in China" 
+                      fetchPriority="high"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
                     />
@@ -401,7 +423,9 @@ export default function Home() {
             >
               <img 
                 src="/about_hero.jpg" 
-                alt="" 
+                alt="Nihao Education Hangzhou campus video preview" 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover blur-xl scale-110"
                 referrerPolicy="no-referrer"
               />
@@ -513,7 +537,9 @@ export default function Home() {
               {/* Founder Image */}
               <img 
                 src="https://lh3.googleusercontent.com/u/0/d/1C9LsBi5uVae6ZYm46Vl_1fuFPUPI5kjz" 
-                alt="Shiqi - Founder" 
+                alt="Shiqi - Founder of Nihao.edu Study in China Consultancy" 
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] w-full object-cover h-[600px] relative z-10 border border-white/50"
                 onError={(e) => {
@@ -989,31 +1015,39 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
               {[
                 {
                   region: 'South & Southeast Asia',
                   countries: 'Thailand, India, Pakistan, Bangladesh, Nepal & Singapore',
                   focus:
                     'English-taught MBBS, Computer Science, AI & Engineering degrees, CSC & Zhejiang scholarships, and March 2027 Chinese language intakes.',
+                  guidePath: '/study-in-china-from-india',
+                  guideLabel: 'Explore Asia Admissions Guides',
                 },
                 {
                   region: 'Russia & Central Asia',
                   countries: 'Russia & Kazakhstan',
                   focus:
                     'Dedicated Russian-speaking admissions advisors for HSK language programs, Bachelor/Master degrees, and full tuition-waiver scholarship tracks.',
+                  guidePath: '/study-in-china-scholarships-csc',
+                  guideLabel: 'View CSC Scholarship Tracks',
                 },
                 {
                   region: 'Africa (All African Countries)',
                   countries: 'Nigeria, Kenya, Ghana, South Africa, Egypt, Ethiopia & across Africa',
                   focus:
                     'Verified university placement, affordable dormitories, JW201/JW202 visa support, and airport pickup across Hangzhou, Shanghai & Guangzhou.',
+                  guidePath: '/study-in-china-from-africa',
+                  guideLabel: 'Explore Africa Admissions Guide',
                 },
                 {
                   region: 'North America & Europe',
                   countries: 'United States (USA), Canada & all European countries',
                   focus:
                     'Top C9 & Double First-Class university placements, 1-semester or 1-year Mandarin immersion, cultural summer camps, and full arrival onboarding.',
+                  guidePath: '/study-in-china-from-usa',
+                  guideLabel: 'Explore USA & Europe Guide',
                 },
               ].map((hub) => (
                 <div
@@ -1032,17 +1066,32 @@ export default function Home() {
                     </p>
                   </div>
                   <Link
-                    to="/contact"
-                    state={{
-                      message: `I am applying to study in China from ${hub.region} (${hub.countries}).`,
-                    }}
+                    to={hub.guidePath}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d1d1f] hover:text-red-600 transition-colors"
                   >
-                    Start Free Assessment
+                    {hub.guideLabel}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ))}
+            </div>
+
+            {/* Direct Internal Links Directory to All Country & Topic Guides */}
+            <div className="pt-6 border-t border-slate-200/80">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#5a5a5c] mb-3">
+                Explore Dedicated Country, Scholarship &amp; Visa Guides
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                {COUNTRY_AND_TOPIC_NAV_LINKS.map((item) => (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f8fafc] border border-slate-200 text-[#1d1d1f] hover:border-red-500 hover:text-red-600 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -1055,7 +1104,10 @@ export default function Home() {
             <div className="inline-block p-3 bg-red-50 border border-red-100 rounded-2xl mb-4">
               <HelpCircle className="w-8 h-8 text-red-600" />
             </div>
-            <h2 className="text-4xl font-bold text-[#1d1d1f] tracking-tight">{t('Frequently Asked Questions')}</h2>
+            <h2 className="text-4xl font-bold text-[#1d1d1f] tracking-tight mb-4">{t('Frequently Asked Questions')}</h2>
+            <p className="text-base sm:text-lg text-[#5a5a5c] max-w-2xl mx-auto leading-relaxed">
+              International students from 100+ countries can study in China in English or Mandarin with full CSC scholarships or affordable self-funded tuition. Below are direct answers to the six most essential admission, scholarship, and X1 visa questions.
+            </p>
           </div>
 
           <div className="space-y-6">
@@ -1079,6 +1131,10 @@ export default function Home() {
               {
                 q: t("FAQ Q5"),
                 a: t("FAQ A5")
+              },
+              {
+                q: "Can I study in China without HSK?",
+                a: "Yes, you can study in China without HSK by applying to accredited English-taught Bachelor's, Master's, PhD, or MBBS degrees, or by joining a beginner 1-year Chinese language program in Hangzhou or Guangzhou starting from zero Mandarin."
               }
             ].map((faq, idx) => (
               <motion.div 
@@ -1093,6 +1149,16 @@ export default function Home() {
                 <p className="text-[#5a5a5c] leading-relaxed">{faq.a}</p>
               </motion.div>
             ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <Link
+              to="/faq"
+              className="inline-flex items-center gap-2 text-sm font-bold text-red-600 hover:text-red-700 transition-colors"
+            >
+              <span>Read Full Study in China 2027 FAQ Directory</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -1169,6 +1235,8 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=2940&auto=format&fit=crop" 
                 alt="Chinese University Life" 
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
@@ -1201,6 +1269,8 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2940&auto=format&fit=crop" 
                 alt="Student Life in China" 
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
@@ -1224,6 +1294,8 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1543097692-fa13c6cd8595?q=80&w=2940&auto=format&fit=crop" 
                 alt="Hangzhou City Life" 
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
@@ -1244,6 +1316,8 @@ export default function Home() {
               <img 
                 src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2940&auto=format&fit=crop" 
                 alt="Modern China Night Skyline" 
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
@@ -1560,7 +1634,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="pt-2">
+                  <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
                     <button 
                       type="submit" 
                       className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-red-600 via-red-500 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white rounded-2xl font-bold text-base shadow-lg shadow-red-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
@@ -1568,6 +1642,15 @@ export default function Home() {
                       <Sparkles className="w-5 h-5 text-amber-200" />
                       <span>Avail FREE Counselling & Guide</span>
                     </button>
+                    <a
+                      href={`${WHATSAPP_LINK}?text=${encodeURIComponent('Hello Nihao Education! I would like a Free Consultation about studying in China for 2027.')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full sm:w-auto px-7 py-4 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-2xl font-bold text-base shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2"
+                    >
+                      <MessageCircle className="w-5 h-5 shrink-0" />
+                      <span>Free Consultation on WhatsApp</span>
+                    </a>
                   </div>
 
                   <p className="text-xs text-slate-500 pt-2 flex items-center gap-1.5">
@@ -1593,6 +1676,8 @@ export default function Home() {
                       <img 
                         src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" 
                         alt="International Student checking study options on smartphone" 
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
                       />

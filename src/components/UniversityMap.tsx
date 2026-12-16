@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import { Link } from 'react-router-dom';
+import type * as LeafletType from 'leaflet';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Search, 
@@ -22,10 +21,10 @@ import {
 import { cityUniversities } from '../constants/universities';
 
 export default function UniversityMap() {
-  const navigate = useNavigate();
   const mapRef = useRef<HTMLDivElement>(null);
-  const leafletMap = useRef<L.Map | null>(null);
-  const markerGroupRef = useRef<L.LayerGroup | null>(null);
+  const leafletLibRef = useRef<typeof LeafletType | null>(null);
+  const leafletMap = useRef<LeafletType.Map | null>(null);
+  const markerGroupRef = useRef<LeafletType.LayerGroup | null>(null);
   
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedUniversity, setSelectedUniversity] = useState<any>(null);
@@ -57,29 +56,39 @@ export default function UniversityMap() {
   });
 
   useEffect(() => {
+    let isMounted = true;
     if (!mapRef.current || leafletMap.current) return;
 
-    // Initialize Leaflet
-    leafletMap.current = L.map(mapRef.current, {
-      center: [30.2741, 120.1551],
-      zoom: 6,
-      zoomControl: false,
-    });
+    (async () => {
+      const L = (await import('leaflet')).default;
+      await import('leaflet/dist/leaflet.css');
+      if (!isMounted || !mapRef.current || leafletMap.current) return;
 
-    // Layer 1: Esri Satellite
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EBP, and the GIS User Community'
-    }).addTo(leafletMap.current);
+      leafletLibRef.current = L;
 
-    // Layer 2: Borders and Labels Overlay
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-      zIndex: 10
-    }).addTo(leafletMap.current);
+      // Initialize Leaflet
+      leafletMap.current = L.map(mapRef.current, {
+        center: [30.2741, 120.1551],
+        zoom: 6,
+        zoomControl: false,
+      });
 
-    markerGroupRef.current = L.layerGroup().addTo(leafletMap.current);
-    updateMarkers(allUniversities);
+      // Layer 1: Esri Satellite
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EBP, and the GIS User Community'
+      }).addTo(leafletMap.current);
+
+      // Layer 2: Borders and Labels Overlay
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        zIndex: 10
+      }).addTo(leafletMap.current);
+
+      markerGroupRef.current = L.layerGroup().addTo(leafletMap.current);
+      updateMarkers(allUniversities);
+    })();
 
     return () => {
+      isMounted = false;
       if (leafletMap.current) {
         leafletMap.current.remove();
         leafletMap.current = null;
@@ -88,15 +97,10 @@ export default function UniversityMap() {
   }, []);
 
   const updateMarkers = (universities: any[]) => {
-    if (!leafletMap.current || !markerGroupRef.current) return;
+    const L = leafletLibRef.current;
+    if (!L || !leafletMap.current || !markerGroupRef.current) return;
     
     markerGroupRef.current.clearLayers();
-    
-    const markerIcon = L.divIcon({
-      className: 'custom-marker',
-      html: `<div class="w-4 h-4 bg-blue-500 border-2 border-white rounded-full shadow-lg pulse-marker"></div>`,
-      iconSize: [16, 16]
-    });
 
     const hqIcon = L.divIcon({
       className: 'custom-marker hq-marker',
@@ -384,13 +388,13 @@ export default function UniversityMap() {
               </div>
             </div>
 
-            <button 
-              onClick={() => navigate(`/university/${slugify(selectedUniversity.university.name)}`)}
+            <Link 
+              to={`/university/${slugify(selectedUniversity.university.name)}`}
               className="w-full py-5 bg-blue-600 text-white rounded-[24px] font-black uppercase tracking-[0.15em] text-xs flex items-center justify-center gap-3 hover:bg-blue-500 transition-all shadow-xl group overflow-hidden relative"
             >
               <span className="relative z-10">Explore Institution</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform relative z-10" />
-            </button>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

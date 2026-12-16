@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Phone, MapPin, CheckCircle2, MessageCircle, Copy, Check, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, CheckCircle2, MessageCircle, Copy, Check, ArrowRight, HelpCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { WHATSAPP_LINK } from '../constants';
+import { COUNTRY_AND_TOPIC_NAV_LINKS } from '../constants/seoPages';
 import SEOHead from '../components/SEOHead';
 
 export default function Contact() {
@@ -72,11 +73,63 @@ export default function Contact() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const contactFaqs = [
+    {
+      question: 'How do I apply for the CSC scholarship through Nihao.edu?',
+      answer:
+        'Start by submitting your academic profile on this page or messaging our Hangzhou team on WhatsApp (+86 15968141445). We verify your GPA, match you with eligible Type B partner universities, review your Study Plan, and guide your portal upload between January and April 2027.',
+    },
+    {
+      question: 'How much does it cost to study in China without a scholarship?',
+      answer:
+        'Self-funded Chinese language programs start from 5,000 to 10,000 RMB per semester (~$700–$1,400 USD), and Bachelor’s degrees average 16,000 to 30,000 RMB per year (~$2,200–$4,200 USD). On-campus dormitories range from 3,900 to 9,000 RMB per year.',
+    },
+    {
+      question: 'Which universities in China teach in English?',
+      answer:
+        'Leading institutions including Zhejiang University, Tsinghua University, Peking University, Fudan University, Shanghai Jiao Tong University, Zhejiang University of Technology, and China Jiliang University teach Engineering, CS, AI, Business, and MBBS fully in English.',
+    },
+    {
+      question: 'How do I get an X1 student visa for China?',
+      answer:
+        'Once your university issues your official Admission Notice and digital e-JW201 or e-JW202 form, submit your passport, online COVA application, and stamped Foreigner Physical Examination Form to the Chinese Embassy or Visa Center in your country.',
+    },
+    {
+      question: 'Can I study in China without HSK?',
+      answer:
+        'Yes, zero HSK score is required to apply for English-taught degrees or beginner non-degree Chinese language courses. Students starting from zero Mandarin learn speaking, listening, and characters on campus in Hangzhou or Guangzhou.',
+    },
+    {
+      question: 'How fast does Nihao.edu reply on WhatsApp?',
+      answer:
+        'Our Hangzhou admissions advisors monitor WhatsApp (+86 15968141445) daily and typically respond within a few hours with tailored university options matching your exact RMB or USD budget.',
+    },
+  ];
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: contactFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+
+  const whatsappDirectUrl = `${WHATSAPP_LINK}?text=${encodeURIComponent('Hello Nihao Education! I would like a Free Consultation to choose a Chinese university and scholarship within my budget.')}`;
+
   return (
     <div className="pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen">
       <SEOHead
-        title="Apply to Study in China | Contact Nihao.edu Admissions"
-        description="Start your free Study in China application with Nihao.edu. Get matched with Chinese universities, CSC scholarships, and language programs for your budget."
+        title="Apply to Study in China | Free Contact – Nihao.edu"
+        description="Start your free Study in China application with Nihao.edu. Match your budget with Chinese universities, CSC scholarships & X1 visa help on WhatsApp."
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Contact & Apply', path: '/contact' },
+        ]}
         jsonLd={[
           {
             '@context': 'https://schema.org',
@@ -84,6 +137,7 @@ export default function Contact() {
             name: 'Contact Nihao.edu – Study in China Admissions',
             url: 'https://nihaoedu.org/contact',
           },
+          faqSchema,
         ]}
       />
       <div className="text-center mb-12">
@@ -92,7 +146,27 @@ export default function Contact() {
           <span>Find Programs Within Your Exact Budget</span>
         </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-[#1d1d1f] tracking-tight mb-4">Get Your Place in China.</h1>
-        <p className="text-lg md:text-xl text-[#86868b] max-w-2xl mx-auto">Select your budget, choose your program, and let our Hangzhou advisors match you with top universities.</p>
+        <p className="text-lg md:text-xl text-[#5a5a5c] max-w-2xl mx-auto mb-6">
+          Select your annual budget, choose your preferred degree or Chinese language track, and let our Hangzhou admissions team match you with verified Chinese universities.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={whatsappDirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#25D366] hover:bg-[#128C7E] text-white px-7 py-3.5 rounded-full font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5 transition-all inline-flex items-center gap-2"
+          >
+            <MessageCircle className="w-5 h-5 shrink-0" />
+            <span>Free Consultation on WhatsApp</span>
+          </a>
+          <Link
+            to="/study-in-china-scholarships-csc"
+            className="bg-white hover:bg-slate-50 border border-slate-200 text-[#1d1d1f] px-6 py-3.5 rounded-full font-bold text-sm sm:text-base transition-colors inline-flex items-center gap-2"
+          >
+            <span>Explore CSC Scholarships</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </div>
       
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-6xl mx-auto">
@@ -387,6 +461,100 @@ export default function Contact() {
         </div>
 
       </div>
+
+      {/* Detailed Admissions Guidance, Budget Tiers & 6-Question FAQ (SEO + AI Answer Ready) */}
+      <section className="mt-20 pt-16 border-t border-slate-200/80 max-w-6xl mx-auto space-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <article className="bg-[#f8fafc] p-8 rounded-[2rem] border border-slate-200/80">
+            <h2 className="text-2xl font-bold text-[#1d1d1f] mb-3">
+              How Does Nihao.edu Match Your Budget &amp; University?
+            </h2>
+            <p className="text-sm sm:text-base font-medium text-[#1d1d1f] border-l-4 border-red-600 pl-3.5 py-1.5 mb-4 leading-relaxed">
+              Our Hangzhou advisors review your academic transcripts, nationality, and preferred annual RMB budget to shortlist accredited Chinese universities with active seats and scholarships. You receive verified tuition, dormitory, and scholarship match options before paying any university application fee.
+            </p>
+            <p className="text-sm text-[#5a5a5c] leading-relaxed">
+              Whether you are applying for a full CSC Type B scholarship covering 100% tuition plus a 2,500–3,500 RMB monthly stipend, a first-year tuition-waived Chinese language program in Hangzhou or Guangzhou starting at 5,000–7,000 RMB/semester, or an English-taught Engineering, Computer Science, AI, Business, or MBBS degree, direct Hangzhou coordination ensures zero missed deadlines or incomplete scans.
+            </p>
+          </article>
+
+          <article className="bg-[#f8fafc] p-8 rounded-[2rem] border border-slate-200/80">
+            <h2 className="text-2xl font-bold text-[#1d1d1f] mb-3">
+              What Happens After You Submit Your Application Inquiry?
+            </h2>
+            <p className="text-sm sm:text-base font-medium text-[#1d1d1f] border-l-4 border-red-600 pl-3.5 py-1.5 mb-4 leading-relaxed">
+              After reviewing your goals, an assigned country advisor verifies your passport, highest diploma, transcripts, Study Plan, physical examination form, and non-criminal record prior to university portal submission. Once admitted, we guide your digital e-JW201/JW202 visa issuance and meet you in Hangzhou for 30-day Residence Permit registration.
+            </p>
+            <p className="text-sm text-[#5a5a5c] leading-relaxed">
+              Students applying from India, Pakistan, Bangladesh, Nepal, Thailand, Russia, Kazakhstan, Singapore, Africa, Europe, and North America can message our WhatsApp desk anytime to confirm March 2027 Spring or September 2027 Fall seat availability and exact scholarship criteria.
+            </p>
+          </article>
+        </div>
+
+        {/* 6-Question FAQ */}
+        <div className="bg-white rounded-[2rem] border border-slate-200/80 p-8 sm:p-10 shadow-xs">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="p-2.5 rounded-xl bg-red-50 text-red-600">
+              <HelpCircle className="w-6 h-6" />
+            </div>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f]">
+                Application &amp; Budget Frequently Asked Questions
+              </h2>
+              <p className="text-sm text-[#5a5a5c]">
+                Direct answers before starting your free Chinese university consultation.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {contactFaqs.map((faq) => (
+              <div key={faq.question} className="p-6 rounded-2xl bg-[#f8fafc] border border-slate-200/70">
+                <h3 className="text-base font-bold text-[#1d1d1f] mb-2">{faq.question}</h3>
+                <p className="text-sm text-[#5a5a5c] leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Internal Links */}
+        <div className="bg-[#f8fafc] rounded-2xl p-6 border border-slate-200/80">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#5a5a5c] mb-3">
+            Explore Related Study in China Country &amp; Scholarship Guides
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {COUNTRY_AND_TOPIC_NAV_LINKS.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-[#1d1d1f] hover:border-red-500 hover:text-red-600 transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* End of page WhatsApp Free Consultation CTA */}
+        <div className="bg-[#18181b] text-white rounded-[2rem] p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-2xl font-extrabold !text-white mb-2">
+              Prefer Instant Chat With a Hangzhou Advisor?
+            </h2>
+            <p className="text-sm text-slate-300 max-w-xl">
+              Message Nihao Education directly on WhatsApp (+86 15968141445) for a free, zero-obligation university and scholarship match.
+            </p>
+          </div>
+          <a
+            href={whatsappDirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#25D366] hover:bg-[#128C7E] text-white px-7 py-4 rounded-full font-bold text-sm sm:text-base inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span>Free Consultation</span>
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

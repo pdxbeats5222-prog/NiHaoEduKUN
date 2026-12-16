@@ -7,7 +7,7 @@ import { defineConfig, loadEnv } from 'vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, '.', '');
   return {
     plugins: [react(), tailwindcss()],
@@ -19,17 +19,22 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(__dirname, './src'),
       },
     },
+    ssr: {
+      noExternal: ['react-helmet-async', 'react-icons'],
+    },
     build: {
       outDir: 'dist',
       chunkSizeWarningLimit: 1000,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            'vendor': ['react', 'react-dom', 'react-router-dom', 'motion/react'],
-            'libs': ['lucide-react', 'd3']
-          }
-        }
-      }
+      rollupOptions: isSsrBuild
+        ? undefined
+        : {
+            output: {
+              manualChunks: {
+                vendor: ['react', 'react-dom', 'react-router-dom', 'motion/react'],
+                libs: ['lucide-react', 'd3'],
+              },
+            },
+          },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

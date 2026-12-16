@@ -476,14 +476,17 @@ export default function Navbar() {
                               <MessageCircle className="w-3 h-3 shrink-0" />
                               {item.whatsappLabel}
                             </a>
-                            <button
-                              type="button"
-                              onClick={() => handleNavigateTarget(item.actionTarget)}
-                              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                            <Link
+                              to={item.actionTarget}
+                              onClick={() => {
+                                setIsNotifOpen(false);
+                                setIsMobileMenuOpen(false);
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap"
                             >
                               <span>{item.actionLabel}</span>
                               <ArrowRight className="w-3 h-3" />
-                            </button>
+                            </Link>
                           </div>
                         </div>
                       );
@@ -493,10 +496,13 @@ export default function Navbar() {
                         key={program.code}
                         className="p-4 hover:bg-[#f8fafc] transition-colors flex items-start justify-between gap-3"
                       >
-                        <button
-                          type="button"
-                          onClick={() => handleOpenProgramInWebsite(program.code)}
-                          className="text-left flex-1 min-w-0 cursor-pointer group"
+                        <Link
+                          to={`/?program=${encodeURIComponent(program.code)}#latest-programs`}
+                          onClick={() => {
+                            setIsNotifOpen(false);
+                            setIsMobileMenuOpen(false);
+                          }}
+                          className="text-left flex-1 min-w-0 group block"
                         >
                           <div className="flex items-center gap-2 text-[11px] text-[#5a5a5c] mb-1 flex-wrap">
                             <span className="font-mono font-bold text-red-700 tabular-nums">
@@ -528,7 +534,7 @@ export default function Navbar() {
                             {program.intake} ·{' '}
                             <strong className="text-[#1d1d1f]">{program.tuition}</strong>
                           </p>
-                        </button>
+                        </Link>
 
                         <div className="flex flex-col gap-1.5 shrink-0 pt-0.5">
                           <a
@@ -540,13 +546,16 @@ export default function Navbar() {
                             <MessageCircle className="w-3 h-3 shrink-0" />
                             Apply
                           </a>
-                          <button
-                            type="button"
-                            onClick={() => handleOpenProgramInWebsite(program.code)}
-                            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                          <Link
+                            to={`/?program=${encodeURIComponent(program.code)}#latest-programs`}
+                            onClick={() => {
+                              setIsNotifOpen(false);
+                              setIsMobileMenuOpen(false);
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#1d1d1f] text-[11px] font-semibold transition-colors whitespace-nowrap text-center"
                           >
                             Details
-                          </button>
+                          </Link>
                         </div>
                       </div>
                     ))}
@@ -554,22 +563,28 @@ export default function Navbar() {
 
               {/* Panel Footer Actions */}
               <div className="p-3.5 bg-[#f8fafc] border-t border-slate-200/80 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleOpenProgramInWebsite()}
-                  className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                <Link
+                  to="/#latest-programs"
+                  onClick={() => {
+                    setIsNotifOpen(false);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-700 hover:to-amber-600 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   <span>View All 7 Programs</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleGoToDeadlines}
-                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-[#1d1d1f] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                </Link>
+                <Link
+                  to="/#deadlines"
+                  onClick={() => {
+                    setIsNotifOpen(false);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-[#1d1d1f] text-xs font-semibold transition-colors flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Calendar className="w-3.5 h-3.5 text-amber-600" />
                   Deadlines
-                </button>
+                </Link>
               </div>
             </motion.div>
           )}

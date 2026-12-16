@@ -248,8 +248,12 @@ export default function BecomePartner() {
   return (
     <div className="pt-28 pb-24 min-h-screen bg-[#fafafc]">
       <SEOHead
-        title="Become a Partner Agency | Nihao.edu Study in China"
-        description="Partner with Nihao Education in Hangzhou for direct Chinese university admissions, fast JW202 processing, and global student recruitment support."
+        title="Become a Partner Agency | Study in China – Nihao.edu"
+        description="Partner with Nihao Education in Hangzhou for direct Chinese university admissions, fast JW202 processing, and student recruitment support."
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Become a Partner', path: '/become-a-partner' },
+        ]}
         jsonLd={[
           {
             '@context': 'https://schema.org',
